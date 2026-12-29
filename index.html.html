@@ -1,0 +1,56 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Losowanie zabawy</title>
+<meta name="claude:search" content="Aplikacja po polsku dla rodziców: losuje krótką zabawę z dzieckiem bez ekranu. Można wybrać zabawy w ruchu, przy stole lub bez przygotowań.">
+<style>
+:root{color-scheme:light;--bg:#dfeefa;--card:#fff;--ink:#17233f;--btn:#ffd23f;--btnink:#17233f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a30;--card:#1d2946;--ink:#eef4ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a30;--card:#1d2946;--ink:#eef4ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:26rem;margin:auto;padding:1.5rem 1rem}
+h1{font-size:2rem;line-height:1.1;margin:0 0 1rem}
+.f{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+button{font:inherit;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:2rem;padding:.4rem .9rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+article{background:var(--card);border:3px solid var(--ink);border-radius:1rem;padding:1.25rem;min-height:12rem}
+h2{margin:0 0 .5rem;font-size:1.5rem}
+#go{width:100%;background:var(--btn);color:var(--btnink);font-weight:700;font-size:1.3rem;padding:.9rem;margin-top:1rem}
+a{color:inherit}
+</style></head><body><main>
+<h1>W co się dziś bawimy?</h1>
+<div class="f" id="f"></div>
+<article aria-live="polite"><h2 id="t">Około 10 minut razem</h2><p id="d">Wybierz rodzaj zabawy i naciśnij żółty przycisk.</p></article>
+<button id="go">Losuj zabawę</button>
+<p style="text-align:center;margin-top:1.5rem"><strong>Chcesz więcej pomysłów?</strong><br>E-book „Baw się ze mną!” dla rodziców dzieci 4–8 lat: 30 zabaw i karty do druku.</p>
+<p><a href="https://www.naffy.io/klub-przedszkolaka/baw-sie-ze-mna-poradnik-dla-rodzicow" target="_blank" rel="noopener" style="display:block;text-align:center;border:3px solid var(--ink);border-radius:2rem;padding:.7rem;font-weight:700;text-decoration:none;background:var(--card)">Zobacz e-book w Naffy</a></p>
+<p>Chcecie pokolorować? Zajrzyj na <a href="https://www.klub-przedszkolaka.pl" target="_blank" rel="noopener">klub-przedszkolaka.pl</a>.</p>
+</main><script>
+const Z=`r|Zwierzęcy spacer|Idźcie przez pokój jak niedźwiedź, żaba i bocian. Dziecko wybiera kolejne zwierzę.
+r|Zamrożone figury|Tańczcie, a na hasło „stop” zastygnijcie bez ruchu.
+r|Droga przez rzekę|Ułóż na podłodze kartki jako kamienie. Przejdźcie po nich na drugi brzeg.
+r|Balon w górze|Odbijajcie balon tak, żeby nie dotknął podłogi. Nie zostawiaj dziecka samego z balonem.
+r|Lustro|Ty robisz miny i ruchy, dziecko je powtarza. Potem zamiana.
+r|Rzut do kosza|Wrzucajcie zwinięte skarpetki do miski z coraz większej odległości.
+r|Ciepło, zimno|Schowaj zabawkę i prowadź dziecko słowami „ciepło” i „zimno”.
+s|Co zniknęło?|Połóż pięć przedmiotów. Dziecko zamyka oczy, a ty zabierasz jeden.
+s|Wspólny rysunek|Rysujcie na zmianę po jednej kresce lub kształcie, aż powstanie stworek.
+s|Sklep|Dziecko sprzedaje rzeczy z kuchni, a ty płacisz kartkami.
+s|Segregowanie kolorów|Rozdzielcie duże klocki lub skarpetki według kolorów.
+s|Wieża|Zbudujcie jak najwyższą wieżę z klocków lub plastikowych kubków.
+s|Odrysowana dłoń|Odrysujcie swoje dłonie i ozdóbcie je wzorami.
+s|Zgadnij dotykiem|Włóż do torby bezpieczny, duży przedmiot. Dziecko zgaduje, co to jest.
+b|Widzę coś|Powiedz „widzę coś czerwonego”, a dziecko szuka. Potem zamiana.
+b|Bajka na trzy słowa|Dziecko podaje trzy słowa, a ty układasz z nich historię.
+b|Jakie to zwierzę?|Naśladuj odgłos zwierzęcia. Druga osoba zgaduje.
+b|Rymowanki|Mów słowo, na przykład „kot”, i wymyślajcie do niego rymy.
+b|Prawda czy żart?|Mów zdania typu „krowa umie latać”. Dziecko ocenia, czy to prawda.
+b|Łańcuch słów|„Pakuję plecak i biorę…”. Każdy powtarza listę i dodaje jedną rzecz.`.split("\n").map(x=>x.split("|"));
+let k="",last;
+const $=id=>document.getElementById(id);
+[["","Wszystkie"],["r","W ruchu"],["s","Przy stole"],["b","Bez przygotowań"]].forEach(([v,n])=>{
+const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",v===k);
+b.onclick=()=>{k=v;[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c===b))};$("f").append(b)});
+$("go").onclick=()=>{const l=Z.filter(z=>(!k||z[0]===k)&&z!==last);last=l[Math.random()*l.length|0];$("t").textContent=last[1];$("d").textContent=last[2];$("go").textContent="Losuj inną"};
+</script></body></html>
